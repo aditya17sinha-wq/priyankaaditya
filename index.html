@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Priyanka ❤️ Aditya</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #a044ff, #ff6a88);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* HEARTS */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    animation: float 6s linear infinite;
+    opacity: 0.6;
+}
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-110vh); }
+}
+
+/* SECTION */
+.section {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+/* ROW */
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.reverse {
+    flex-direction: row-reverse;
+}
+
+/* CARD */
+.card {
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 320px;
+}
+
+/* VIDEO */
+video {
+    width: 360px;
+    max-width: 95%;
+    border-radius: 15px;
+}
+
+/* DIVIDER */
+.divider {
+    width: 70%;
+    height: 1px;
+    background: rgba(255,255,255,0.4);
+    margin: 20px auto;
+}
+
+/* CENTER TEXT */
+.centerText {
+    max-width: 250px;
+    font-size: 18px;
+}
+
+/* BUTTON */
+.button {
+    padding: 12px 25px;
+    background: white;
+    color: #ff4e50;
+    border-radius: 25px;
+    border: none;
+    margin-top: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- MUSIC -->
+
+<audio id="bgMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div class="section">
+    <h1>Priyanka ❤️ Aditya</h1>
+    <p id="timer"></p>
+</div>
+
+<!-- VIDEO 1 -->
+
+<div class="row">
+    <video id="v1" autoplay muted loop playsinline src="video1.mp4"></video>
+    <div class="card">
+        <h3>How It Started 💖</h3>
+        <p>
+        It all began with a simple Snapchat message…  
+        never knew it would turn into something this beautiful.
+        </p>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- VIDEO 2 -->
+
+<div class="row reverse">
+    <video id="v2" autoplay muted loop playsinline src="video2.mp4"></video>
+    <div class="card">
+        <h3>First Meeting 🌸</h3>
+        <p>
+        Seeing you for the first time…  
+        everything just felt right.
+        </p>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- VIDEO 3 -->
+
+<div class="row">
+    <video id="v3" autoplay muted loop playsinline src="video3.mp4"></video>
+    <div class="card">
+        <h3>Our Bond 🤝</h3>
+        <p>
+        Holding your hand felt like  
+        I found where I belong.
+        </p>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- VIDEO 4 -->
+
+<div class="row reverse">
+    <video id="v4" autoplay muted loop playsinline src="video4.mp4"></video>
+    <div class="card">
+        <h3>That Moment 💋</h3>
+        <p>
+        Our first kiss…  
+        a memory I’ll never forget.
+        </p>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FINAL VIDEO SECTION -->
+
+<div class="row">
+    <video controls src="video5.mp4"></video>
+
+```
+<div class="card centerText">
+    <h3>Forever ❤️</h3>
+    <p>
+    Loving you and seeing you smile  
+    is the best thing for me 💖
+    </p>
+</div>
+
+<video controls src="video6.mp4"></video>
+```
+
+</div>
+
+<!-- FINAL MESSAGE -->
+
+<div class="section">
+    <div class="card" style="margin:auto; max-width:300px;">
+        <h3>Final Message 💌</h3>
+        <p>
+        Priyanka…  
+        From a simple Snapchat message  
+        to my whole world…  
+        I love you forever ❤️  
+        — Aditya
+        </p>
+
+```
+    <button class="button" onclick="love()">Click Me 💖</button>
+    <p id="final"></p>
+</div>
+```
+
+</div>
+
+<script>
+/* TIMER */
+let startDate = new Date("March 30, 2025 00:00:00").getTime();
+
+setInterval(() => {
+    let now = new Date().getTime();
+    let diff = now - startDate;
+
+    let d = Math.floor(diff/(1000*60*60*24));
+    let h = Math.floor((diff/(1000*60*60))%24);
+    let m = Math.floor((diff/(1000*60))%60);
+    let s = Math.floor((diff/1000)%60);
+
+    document.getElementById("timer").innerHTML =
+    d+"d "+h+"h "+m+"m "+s+"s ❤️";
+},1000);
+
+/* AUTOPLAY VIDEO */
+window.onload = () => {
+    ["v1","v2","v3","v4"].forEach(id=>{
+        let v = document.getElementById(id);
+        v.play().catch(()=>{});
+    });
+
+    let music = document.getElementById("bgMusic");
+    music.play().catch(()=>{
+        document.addEventListener("click", () => {
+            music.play();
+        }, { once: true });
+    });
+};
+
+/* HEARTS */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(Math.random()*20+10)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},300);
+
+/* FINAL BUTTON */
+function love(){
+    document.getElementById("final").innerHTML =
+    "I will always choose you ❤️";
+}
+</script>
+
+</body>
+</html>
